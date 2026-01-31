@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CVision — HR Panel</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="page">
+
+    <header class="header">
+        <div class="logo">
+            <div class="logo__icon">C</div>
+            <h1 class="logo__text">CVision <span class="logo__subtitle">| HR Panel</span></h1>
+        </div>
+
+        <div class="stats">
+            <div class="stats__item stats__item--blue">
+                <div class="stats__icon"><i class="fas fa-users"></i></div>
+                <div class="stats__info">
+                    <span class="stats__label">Всего</span>
+                    <span class="stats__value" id="statTotal">0</span>
+                </div>
+            </div>
+            <div class="stats__item stats__item--green">
+                <div class="stats__icon"><i class="fas fa-star"></i></div>
+                <div class="stats__info">
+                    <span class="stats__label">Top Match</span>
+                    <span class="stats__value stats__value--green" id="statTop">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="user-profile">
+            <div class="user-profile__info">
+                <div class="user-profile__name">HR Manager</div>
+                <div class="user-profile__company">HeadHunter Corp</div>
+            </div>
+            <div class="user-profile__avatar">HR</div>
+        </div>
+    </header>
+
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="filters">
+                <div class="search-box">
+                    <i class="fas fa-search search-box__icon"></i>
+                    <input type="text" class="search-box__input" placeholder="Имя, навык или ID...">
+                </div>
+                <div class="filters__row">
+                    <select class="filters__select"><option>Все роли</option></select>
+                    <select class="filters__select"><option>Любой рейтинг</option></select>
+                </div>
+                <div class="filters__summary">Найдено: <span id="foundCount">0</span></div>
+            </div>
+            <div class="candidate-list" id="candidatesList"></div>
+        </aside>
+
+        <main class="workspace">
+            <div class="empty-state" id="emptyState">
+                <div class="empty-state__icon-wrapper"><i class="fas fa-mouse-pointer"></i></div>
+                <h2 class="empty-state__title">Выберите кандидата</h2>
+            </div>
+
+            <section class="details details--hidden" id="detailsView">
+                <header class="details__header">
+                    <div class="details__profile">
+                        <div class="details__avatar" id="dAvatar"></div>
+                        <div class="details__info">
+                            <div class="details__name-row">
+                                <h2 class="details__name" id="dName"></h2>
+                                <span class="details__badge" id="dLevel"></span>
+                            </div>
+                            <div class="details__role-row">
+                                <i class="fas fa-bezier-curve"></i> <span id="dRole"></span>
+                            </div>
+                            <div class="details__meta">
+                                <i class="far fa-clock"></i> <span id="dTime"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="details__score-section">
+                        <div class="details__score-block">
+                            <span class="details__score-label">MATCH</span>
+                            <span class="details__score-value" id="dScore"></span>
+                        </div>
+                        <div class="details__actions">
+                            <button class="btn btn--white"><i class="fas fa-download"></i> PDF</button>
+                            <button class="btn btn--primary"><i class="fas fa-paper-plane"></i> Связаться</button>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="details__content">
+                    <div class="details__main-col">
+                        <div class="info-card">
+                            <div class="info-card__header">
+                                <span class="info-card__title"><i class="fas fa-robot"></i> Результат анализа</span>
+                                <span class="info-card__source">Powered by DeepSeek</span>
+                            </div>
+                            <div class="info-card__body">
+                                <p class="info-card__text" id="dSummary"></p>
+                                <div class="recommendation">
+                                    <i class="fas fa-lightbulb recommendation__icon"></i>
+                                    <div class="recommendation__content">
+                                        <div class="recommendation__title">РЕКОМЕНДАЦИЯ</div>
+                                        <p class="recommendation__text" id="dRecommendation"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-card__header"><span class="info-card__title">Исходный текст</span></div>
+                            <div class="info-card__body">
+                                <code class="info-card__raw" id="dRaw"></code>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="details__side-col">
+                        <div class="info-card">
+                            <div class="info-card__header">
+                                <span class="info-card__title">Есть в графе</span>
+                                <span class="tag-count" id="dMatchCount"></span>
+                            </div>
+                            <div class="info-card__body">
+                                <div class="tag-container" id="dTagsMatched"></div>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-card__header">
+                                <span class="info-card__title">Не хватает</span>
+                                <i class="fas fa-exclamation-triangle text-red"></i>
+                            </div>
+                            <div class="info-card__body" id="dTagsMissing"></div>
+                        </div>
+                        <div class="details__footer-btns">
+                            <button class="btn btn--outline btn--full">Отклонить</button>
+                            <button class="btn btn--dark btn--full" id="btnInterview">Интервью <i class="far fa-calendar-check"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО -->
+    <div class="modal" id="modalInterview">
+        <div class="modal__overlay"></div>
+        <div class="modal__container">
+            <header class="modal__header">
+                <h3 class="modal__title"><i class="far fa-calendar-plus"></i> Назначить встречу</h3>
+                <button class="modal__close">&times;</button>
+            </header>
+            <div class="modal__body">
+                <div class="modal__alert">Приглашаем кандидата: <strong id="mCandidateName"></strong></div>
+                <div class="modal__row">
+                    <div class="modal__group">
+                        <label class="modal__label">ДАТА</label>
+                        <input type="date" class="modal__input">
+                    </div>
+                    <div class="modal__group">
+                        <label class="modal__label">ВРЕМЯ</label>
+                        <input type="time" class="modal__input">
+                    </div>
+                </div>
+                <div class="modal__group">
+                    <label class="modal__label">ФОРМАТ</label>
+                    <div class="format-toggle">
+                        <button class="format-toggle__btn format-toggle__btn--active"><i class="fas fa-video"></i> Online</button>
+                        <button class="format-toggle__btn"><i class="fas fa-building"></i> Офис</button>
+                    </div>
+                </div>
+                <div class="modal__group">
+                    <label class="modal__label">СООБЩЕНИЕ</label>
+                    <textarea class="modal__textarea" placeholder="Дополнительные инструкции..."></textarea>
+                </div>
+            </div>
+            <footer class="modal__footer">
+                <button class="btn btn--white" id="btnModalCancel">Отмена</button>
+                <button class="btn btn--primary" id="btnModalSubmit">Отправить</button>
+            </footer>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
